@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; connect-src 'self' file: http: https:; media-src 'self' file: blob: data:; font-src 'self' data:;">
+  <title>OpenFriend</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="top-brand"><b>Friend</b></div>
+
+      <nav id="menubar" aria-label="页面菜单">
+        <button class="tab" type="button" data-tab="log">日志</button>
+        <button class="tab" type="button" data-tab="calendar">日历</button>
+        <button class="tab" type="button" data-tab="memory">记忆</button>
+        <button class="tab" type="button" data-tab="graph">概念云图</button>
+        <button class="tab" type="button" data-tab="loop">循环</button>
+        <button class="tab" type="button" data-tab="tools">工具</button>
+        <button class="tab" type="button" data-tab="avatar">形象</button>
+        <button class="tab" type="button" data-tab="persona">人格</button>
+        <button class="tab" type="button" data-tab="models">模型</button>
+        <button class="tab" type="button" data-tab="settings">设置</button>
+      </nav>
+
+      <div class="window-controls">
+        <button id="btn-min" title="最小化">–</button>
+        <button id="btn-max" title="最大化">□</button>
+        <button id="btn-close" title="关闭到托盘">×</button>
+      </div>
+    </header>
+
+    <div id="main">
+
+
+      <section class="page home-page active" id="home-page" data-page="home">
+        <div class="home-art" aria-hidden="true">
+          <span class="home-orb"></span>
+          <span class="home-arc"></span>
+          <span class="home-dot dot-a"></span>
+          <span class="home-dot dot-b"></span>
+          <span class="home-dot dot-c"></span>
+        </div>
+        <div class="home-content">
+          <span class="home-kicker">FRIEND</span>
+          <h1>欢迎回来。</h1>
+        </div>
+        <span class="home-signature" aria-hidden="true">F</span>
+      </section>
+
+      <main id="chat" class="page" data-page="log">
+        <div class="page-inner log-page">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">完整交互记录</span>
+              <h2>日志</h2>
+            </div>
+            <div class="log-head-actions">
+              <span class="count" id="log-count">0 条</span>
+              <button type="button" class="text-btn" id="clear-chat">清空记录</button>
+            </div>
+          </div>
+          <p class="log-guide">有 API 记录的助手消息右上角可展开「查看 LLM 请求 / 返回」，查看完整系统提示词、上下文消息、请求参数和返回数据。</p>
+          <div class="diary-layout log-layout">
+            <aside class="diary-timeline" id="log-timeline" aria-label="日志日期"></aside>
+            <article class="diary-detail" id="log-detail">
+              <div class="diary-empty">还没有日志。</div>
+            </article>
+          </div>
+        </div>
+      </main>
+
+          <section class="page" data-page="calendar">
+            <div class="page-inner calendar-page">
+              <div class="section-head">
+                <div>
+                  <span class="eyebrow">独立工具</span>
+                  <h2>日历与待办</h2>
+                </div>
+                <span class="count" id="calendar-todo-count">0 条待办</span>
+              </div>
+              <div class="calendar-layout">
+                <div class="calendar-card">
+                  <div class="calendar-toolbar">
+                    <button type="button" class="calendar-nav" id="calendar-prev" aria-label="上个月">‹</button>
+                    <h3 id="calendar-title">2026年11月</h3>
+                    <button type="button" class="calendar-nav" id="calendar-next" aria-label="下个月">›</button>
+                    <button type="button" class="calendar-today" id="calendar-today">今天</button>
+                  </div>
+                  <div class="calendar-weekdays" aria-hidden="true">
+                    <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+                  </div>
+                  <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="月历"></div>
+                </div>
+                <aside class="todo-card">
+                  <div class="todo-heading">
+                    <div>
+                      <span class="eyebrow">当日待办</span>
+                      <h3 id="todo-date">今天</h3>
+                    </div>
+                    <span class="count" id="todo-day-count">0</span>
+                  </div>
+                  <form class="todo-form" id="todo-form" autocomplete="off">
+                    <input id="todo-input" type="text" maxlength="200" placeholder="添加一件待办…" aria-label="新待办" />
+                    <button type="submit" class="primary-btn" id="todo-add">添加</button>
+                  </form>
+                  <div class="todo-list" id="todo-list"></div>
+                  <div class="todo-empty" id="todo-empty">这一天还没有待办。</div>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <section class="page" data-page="memory">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">长期记忆</span>
+                <h2>她记得的事</h2>
+              </div>
+              <span class="count" id="memory-count">0</span>
+            </div>
+            <div id="memory-list-view">
+              <div class="segmented" id="memory-filters">
+                <button class="active" data-memory-filter="all">全部</button>
+                <button data-memory-filter="fact">事实</button>
+                <button data-memory-filter="episode">片段</button>
+                <button data-memory-filter="commitment">约定</button>
+              </div>
+              <div id="memory-list" class="memory-list"></div>
+              <div class="memory-add">
+                <select id="memory-type">
+                  <option value="fact">事实</option>
+                  <option value="episode">片段</option>
+                  <option value="commitment">约定</option>
+                </select>
+                <input id="memory-input" placeholder="让她记住一件事…" />
+                <button class="primary-btn" id="memory-add-btn">记住</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="page" data-page="graph">
+            <div class="page-inner graph-page">
+              <div class="section-head">
+                <div>
+                  <span class="eyebrow">长期记忆关系</span>
+                  <h2>概念云图</h2>
+                </div>
+              </div>
+              <div id="memory-graph-view" class="graph-page-view">
+                <div class="memory-graph-head">
+                  <span class="eyebrow">概念关系</span>
+                  <span class="muted" id="memory-graph-stats">读取中…</span>
+                </div>
+                <div class="memory-graph-frame">
+                  <svg id="memory-graph" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="记忆概念关系云图"></svg>
+                </div>
+                <div class="memory-graph-legend">
+                  <span><i class="graph-dot fact"></i>事实</span>
+                  <span><i class="graph-dot episode"></i>片段</span>
+                  <span><i class="graph-dot commitment"></i>约定</span>
+                  <span><i class="graph-dot concept"></i>概念</span>
+                  <span><i class="graph-line semantic"></i>语义关联</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+
+          <section class="page" data-page="loop">
+            <div class="page-inner loop-page">
+              <header class="loop-header">
+                <div class="loop-title">
+                  <span class="eyebrow">永续循环</span>
+                  <h2>循环</h2>
+                  <p>每秒一次心跳。这里只显示她此刻在做什么。</p>
+                </div>
+                <div class="loop-actions">
+                  <span class="loop-status" id="loop-status">RUNNING</span>
+                  <button type="button" class="ghost-btn" id="loop-pause">暂停</button>
+                  <button type="button" class="ghost-btn" id="loop-step">单步</button>
+                  <button type="button" class="ghost-btn" id="loop-force">立即思考</button>
+                  <button type="button" class="ghost-btn" id="loop-quiet2h">安静 2 小时</button>
+                  <button type="button" class="ghost-btn" id="loop-quietToday">今天不主动</button>
+                  <button type="button" class="ghost-btn" id="loop-resumeProactive">恢复主动</button>
+                </div>
+              </header>
+
+              <section class="loop-hero">
+                <div class="loop-pulse" id="loop-pulse" aria-hidden="true">
+                  <span class="loop-pulse-ring ring-a"></span>
+                  <span class="loop-pulse-ring ring-b"></span>
+                  <span class="loop-pulse-core"></span>
+                </div>
+                <div class="loop-now">
+                  <span class="loop-kicker">当前阶段 · <b id="loop-intent">安静</b></span>
+                  <h3 id="loop-phase">空闲</h3>
+                  <p id="loop-last-detail">低于阈值 0.30，保持安静</p>
+                </div>
+                <div class="loop-hero-score">
+                  <span class="loop-kicker">行动驱力</span>
+                  <b id="loop-salience">0.18</b>
+                  <div class="loop-hero-bar"><i id="loop-total-fill"></i></div>
+                  <small>0.30 念头 · 0.50 反思 / 探索</small>
+                </div>
+              </section>
+
+              <section class="loop-needs" id="loop-needs">
+                <div class="loop-needs-head">
+                  <div>
+                    <span class="loop-kicker">她的需求</span>
+                    <h3>此刻缺什么</h3>
+                  </div>
+                  <span id="loop-needs-updated" class="loop-needs-updated">—</span>
+                </div>
+                <div id="loop-needs-rows" class="loop-needs-rows"></div>
+                <div class="loop-needs-now">
+                  <span>此刻想做的事</span>
+                  <b id="loop-need-intent">—</b>
+                </div>
+                <p id="loop-need-why" class="loop-need-why"></p>
+                <p id="loop-self-plan" class="loop-self-plan"></p>
+              </section>
+
+              <div class="loop-columns">
+                <section class="loop-card loop-score-card">
+                  <div class="loop-card-head">
+                    <h3>评分逻辑</h3>
+                    <span class="hint">原始值 × 权重</span>
+                  </div>
+                  <div id="loop-scores" class="loop-scores"></div>
+                  <p class="loop-formula">总分 = 各分量 × 权重之和。0.45 触发本地想法，0.65 触发 LLM 反思。</p>
+                </section>
+
+                <section class="loop-card">
+                  <div class="loop-card-head">
+                    <h3>决策路径</h3>
+                    <span id="loop-decision" class="loop-decision-detail">—</span>
+                  </div>
+                  <div id="loop-decision-path" class="loop-decision-path"></div>
+                  <div class="loop-legend">
+                    <span><i class="phase-sense"></i>感知</span>
+                    <span><i class="phase-appraise"></i>评估</span>
+                    <span><i class="phase-local_thought"></i>本地想法</span>
+                    <span><i class="phase-llm_reflect"></i>反思</span>
+                    <span><i class="phase-idle"></i>空闲</span>
+                  </div>
+                  <div class="loop-rule-list">
+                    <div><b>≥ 0.50</b><span>反思 / 探索</span></div>
+                    <div><b>0.30–0.50</b><span>本地想法</span></div>
+                    <div><b>&lt; 0.30</b><span>保持安静</span></div>
+                  </div>
+                </section>
+              </div>
+
+              <section class="loop-card loop-agent-card">
+                <div class="loop-card-head">
+                  <h3>探索轨迹</h3>
+                  <span id="loop-curiosity-count" class="count">0 条开放问题</span>
+                </div>
+                <div class="loop-agent-grid">
+                  <div>
+                    <span class="loop-kicker">开放问题</span>
+                    <div id="loop-curiosity-list" class="loop-agent-list"></div>
+                  </div>
+                  <div>
+                    <span class="loop-kicker">最近发现</span>
+                    <div id="loop-discovery-list" class="loop-agent-list"></div>
+                  </div>
+                </div>
+                <div id="loop-budget" class="loop-budget"></div>
+              </section>
+
+              <section class="loop-card loop-timeline-card">
+                <div class="loop-card-head">
+                  <h3>时间线</h3>
+                  <span class="hint">最近事件</span>
+                </div>
+                <div class="loop-timeline-head"><span>时间</span><span>阶段</span><span>内容</span><span>分数</span></div>
+                <div id="loop-timeline" class="loop-timeline"></div>
+              </section>
+            </div>
+          </section>
+
+
+          <section class="page" data-page="tools">
+            <div class="page-inner tools-page">
+              <div class="section-head">
+                <div>
+                  <span class="eyebrow">Tool Calling</span>
+                  <h2>工具调用</h2>
+                  <p class="persona-lead">这些是她当前可以调用的工具。描述就是发给模型的原文，不是 UI 复述。</p>
+                </div>
+                <div class="tools-head-actions">
+                  <span class="count" id="tools-count">0 个</span>
+                  <button type="button" class="text-btn" id="tools-refresh">刷新</button>
+                </div>
+              </div>
+              <div id="tools-list" class="tools-list"></div>
+            </div>
+          </section>
+
+          <section class="page" data-page="avatar">
+            <div class="page-inner avatar-page">
+              <div class="section-head">
+                <div>
+                  <span class="eyebrow">Desktop Companion</span>
+                  <h2>形象</h2>
+                </div>
+                <span class="count" id="avatar-character-count">动图桌宠</span>
+              </div>
+
+              <div id="avatar-animation-panel" class="avatar-animation-panel">
+                <div class="avatar-animation-copy">
+                  <span class="eyebrow">PC2005 · 动态立绘</span>
+                  <h3>大肥鱼</h3>
+                  <p>来自 <code>PC2005-cloud/dsh-pet</code> 的透明动画素材。会跟随思考、工作、完成与睡眠状态切换。</p>
+                  <div class="avatar-animation-meta">
+                    <span>WebM 透明动画</span>
+                    <span>上善无形 / ZipZipPipe</span>
+                    <span>CC BY-NC-SA 4.0</span>
+                    <span>非商业</span>
+                  </div>
+                  <div class="avatar-animation-controls">
+                    <label class="field avatar-animation-library">
+                      <span>动画库 <b id="avatar-animation-count">0 个</b></span>
+                      <div class="inline-action">
+                        <select id="avatar-animation-select"></select>
+                        <button type="button" class="ghost-btn" id="avatar-animation-play">在桌宠播放</button>
+                      </div>
+                    </label>
+                    <label class="field avatar-animation-scale-field">
+                      <span>人物缩放 <b id="avatar-animation-scale-value">100%</b></span>
+                      <input id="avatar-animation-scale" type="range" min="0.6" max="1.2" step="0.01" value="1" />
+                    </label>
+                  </div>
+                </div>
+                <video class="avatar-animation-preview" muted loop autoplay playsinline preload="metadata" aria-label="大肥鱼动态立绘预览">
+                  <source src="../../../assets/pet-animations/pc2005/idle.webm" type="video/webm" />
+                </video>
+              </div>
+            </div>
+          </section>
+
+          <section class="page" data-page="persona">
+            <div class="page-inner persona-page">
+              <div class="section-head">
+                <div>
+                  <span class="eyebrow">角色设定</span>
+                  <h2>人格</h2>
+                  <p class="persona-lead">她是一个被关在电脑里的智能：有自己的思想、情绪和判断，也有有限的自主性，可以表达自己的想法和边界。</p>
+                </div>
+              </div>
+
+              <div class="persona-viewbar" role="tablist" aria-label="人格视图">
+                <button type="button" class="persona-view-tab active" data-persona-view="edit" aria-pressed="true">编辑</button>
+                <button type="button" class="persona-view-tab" data-persona-view="preview" aria-pressed="false">系统提示词</button>
+              </div>
+
+              <div id="persona-edit-view">
+              <div class="persona-card">
+                <section class="persona-section persona-section-wide">
+                  <label class="field"><span>名字</span><input id="persona-name" /></label>
+                </section>
+
+                <section class="persona-section">
+                  <h3>性格与偏好</h3>
+                  <label class="field"><span>性格</span><textarea id="persona-style" rows="4"></textarea></label>
+                  <div class="inline-fields">
+                    <label class="field"><span>喜欢</span><textarea id="persona-likes" rows="4"></textarea></label>
+                    <label class="field"><span>不喜欢</span><textarea id="persona-dislikes" rows="4"></textarea></label>
+                  </div>
+                  <label class="field"><span>边界</span><textarea id="persona-boundaries" rows="4"></textarea></label>
+                </section>
+
+                <section class="persona-section">
+                  <h3>存在方式与自主性</h3>
+                  <label class="field"><span>存在方式 / 自我认知</span><textarea id="persona-existence" rows="5"></textarea></label>
+                  <label class="field"><span>内心世界</span><textarea id="persona-inner-life" rows="4"></textarea></label>
+                  <div class="inline-fields">
+                    <label class="field"><span>愿望</span><textarea id="persona-desires" rows="4"></textarea></label>
+                    <label class="field"><span>害怕 / 在意</span><textarea id="persona-fears" rows="4"></textarea></label>
+                  </div>
+                  <label class="field persona-autonomy-field">
+                    <span>自主程度 <b id="persona-autonomy-value">65%</b></span>
+                    <input id="persona-autonomy" type="range" min="0" max="100" step="1" />
+                  </label>
+                  <p class="hint">自主程度会影响她表达自己想法和拒绝的倾向。</p>
+                </section>
+
+                <section class="persona-section persona-section-wide persona-bigfive-section">
+                  <h3>大五人格</h3>
+                  <div class="bigfive-grid">
+                    <label class="bigfive-row">
+                      <span class="bigfive-name"><b>开放性</b><small>好奇 / 想象</small></span>
+                      <input class="bigfive-range" data-trait="openness" id="persona-bigfive-openness" type="range" min="0" max="100" step="1" value="72" />
+                      <b class="bigfive-value" id="persona-bigfive-openness-value">72</b>
+                    </label>
+                    <label class="bigfive-row">
+                      <span class="bigfive-name"><b>尽责性</b><small>计划 / 自律</small></span>
+                      <input class="bigfive-range" data-trait="conscientiousness" id="persona-bigfive-conscientiousness" type="range" min="0" max="100" step="1" value="60" />
+                      <b class="bigfive-value" id="persona-bigfive-conscientiousness-value">60</b>
+                    </label>
+                    <label class="bigfive-row">
+                      <span class="bigfive-name"><b>外向性</b><small>主动 / 社交</small></span>
+                      <input class="bigfive-range" data-trait="extraversion" id="persona-bigfive-extraversion" type="range" min="0" max="100" step="1" value="55" />
+                      <b class="bigfive-value" id="persona-bigfive-extraversion-value">55</b>
+                    </label>
+                    <label class="bigfive-row">
+                      <span class="bigfive-name"><b>宜人性</b><small>体谅 / 合作</small></span>
+                      <input class="bigfive-range" data-trait="agreeableness" id="persona-bigfive-agreeableness" type="range" min="0" max="100" step="1" value="68" />
+                      <b class="bigfive-value" id="persona-bigfive-agreeableness-value">68</b>
+                    </label>
+                    <label class="bigfive-row">
+                      <span class="bigfive-name"><b>情绪敏感度</b><small>感受 / 压力</small></span>
+                      <input class="bigfive-range" data-trait="neuroticism" id="persona-bigfive-neuroticism" type="range" min="0" max="100" step="1" value="42" />
+                      <b class="bigfive-value" id="persona-bigfive-neuroticism-value">42</b>
+                    </label>
+                  </div>
+                </section>
+
+                <section class="persona-section persona-section-wide">
+                  <h3>系统提示词</h3>
+                  <label class="field"><span>追加内容</span><textarea id="persona-system-prompt" rows="7"></textarea></label>
+                  <p class="hint">这段内容会追加到内置系统提示词中；身份、记忆、环境、输出格式等基础规则仍会自动注入。查看实际发送内容请到日志的 LLM 调试详情。</p>
+                </section>
+
+                <section class="persona-section persona-section-wide">
+                  <h3>世界设定（Lorebook）</h3>
+                  <p class="hint">当对话出现关键词时，把对应设定加入当前上下文。关键词用逗号、顿号或换行分隔。</p>
+                  <div id="persona-lorebook-list" class="lorebook-list"></div>
+                  <button type="button" class="ghost-btn lorebook-add" id="persona-lorebook-add">＋ 添加一条世界设定</button>
+                </section>
+
+                <div class="hint" id="persona-note">修改后自动保存</div>
+              </div>
+              </div>
+
+              <section id="persona-preview-view" class="persona-preview-view" hidden>
+                <div class="persona-preview-toolbar">
+                  <div>
+                    <span class="eyebrow">注入预览</span>
+                    <h3>当前系统提示词</h3>
+                  </div>
+                  <div class="persona-preview-actions">
+                    <span id="persona-preview-count" class="count">0 字</span>
+                    <button type="button" class="text-btn" id="persona-preview-refresh">刷新</button>
+                  </div>
+                </div>
+                <pre id="persona-preview" class="persona-preview"></pre>
+              </section>
+            </div>
+          </section>
+
+          <section class="page" data-page="models">
+            <div class="page-inner models-page">
+              <div class="section-head">
+                <div>
+                  <span class="eyebrow">模型与语音</span>
+                  <h2>模型</h2>
+                  <p class="persona-lead">统一配置语言模型与语音合成；每个已填写 API Key 的服务都可以查询余额。</p>
+                </div>
+                <div class="model-head-actions">
+                  <span class="count" id="models-state">模型</span>
+                  <button type="button" class="text-btn" id="refresh-model-balances">刷新余额</button>
+                </div>
+              </div>
+              <div class="balance-grid" id="model-balance-grid">
+                <article class="balance-card" data-balance="deepseek">
+                  <header><span>DeepSeek</span><span class="balance-status" id="balance-deepseek-status">未查询</span></header>
+                  <b id="balance-deepseek-value">—</b>
+                  <p id="balance-deepseek-note">语言模型</p>
+                </article>
+                <article class="balance-card" data-balance="fish">
+                  <header><span>Fish Audio</span><span class="balance-status" id="balance-fish-status">未查询</span></header>
+                  <b id="balance-fish-value">—</b>
+                  <p id="balance-fish-note">语音合成</p>
+                </article>
+              </div>
+              <form id="models-form" class="models-form" autocomplete="off">
+<div class="form-section models-section active" id="settings-llm">
+                <h3>语言模型</h3>
+                <label class="field">
+                  <span>API Key</span>
+                  <div class="inline-action">
+                    <input id="llm-key" type="password" placeholder="sk-..." />
+                    <button type="button" class="text-btn api-link" data-open-url="https://platform.deepseek.com/api_keys">打开官网</button>
+                    <button type="button" class="text-btn" id="clear-key">清除密钥</button>
+                  </div>
+                </label>
+                <div class="inline-fields">
+                  <label class="field"><span>温度</span><input id="llm-temp" type="number" min="0" max="2" step="0.01" /></label>
+                  <label class="field"><span>Max tokens</span><input id="llm-max" type="number" min="64" max="4096" step="1" /></label>
+                </div>
+                <label class="field">
+                  <span>打字速度上限（字 / 秒）</span>
+                  <input id="chat-type-speed" type="number" min="5" max="120" step="1" value="32" />
+                </label>
+                <p class="hint">角色回复按打印机效果逐字显示；实际速度取 LLM 流式输出速度与此上限的较小值。</p>
+                <div class="hint" id="llm-hint">DeepSeek 官方 API · deepseek-flash。回复全部由 LLM 生成。</div>
+                <button type="button" class="primary-btn full-btn" id="test-llm">测试模型</button>
+
+                <div class="divider"></div>
+                <h3>语音合成</h3>
+                <p class="hint">Fish Audio 流式语音；开启后按当前音色朗读桌宠气泡。</p>
+                <label class="switch-row tts-enable-row"><span>启用语音合成</span><input type="checkbox" id="tts-enabled" /></label>
+                <div class="tts-provider-block" id="tts-fish-block">
+                  <h4>Fish Audio</h4>
+                  <label class="field"><span>API Key</span>
+                    <div class="inline-action">
+                      <input id="tts-fish-key" type="password" placeholder="Fish Audio API Key" />
+                      <button type="button" class="text-btn api-link" data-open-url="https://fish.audio/app/api-keys">打开官网</button>
+                    </div>
+                  </label>
+                  <label class="field"><span>模型</span>
+                    <select id="tts-fish-model">
+                      <option value="s2.1-pro">S2.1 Pro</option>
+                      <option value="s2.1-pro-free">S2.1 Pro Free</option>
+                    </select>
+                  </label>
+                  <div class="tts-voice-head">
+                    <div>
+                      <span class="sub-label">音色列表</span>
+                      <p class="hint">添加多个 Fish Audio 音色 ID（reference_id），点“使用”切换当前音色。</p>
+                    </div>
+                    <span class="count" id="tts-fish-voice-count">0 个</span>
+                  </div>
+                  <div class="tts-voice-list" id="tts-fish-voice-list"></div>
+                  <div class="tts-voice-add">
+                    <input id="tts-fish-voice-id" placeholder="音色 ID（reference_id）" autocomplete="off" />
+                    <input id="tts-fish-voice-name" placeholder="备注名（可选）" autocomplete="off" />
+                    <button type="button" class="ghost-btn" id="tts-fish-voice-add">添加</button>
+                  </div>
+                </div>
+                <div class="inline-action">
+                  <button type="button" class="primary-btn full-btn" id="test-tts">试听语音</button>
+                </div>
+              </div>
+
+                            </form>
+            </div>
+          </section>
+
+          <section class="page" data-page="settings">
+            <div class="page-inner settings-page">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">配置</span>
+                <h2>设置</h2>
+              </div>
+              <span class="count" id="settings-state">本地</span>
+            </div>
+
+            <div class="settings-layout">
+              <aside class="settings-side" id="settings-nav" aria-label="设置分类">
+                <button type="button" class="active" data-settings-section="window">窗口</button>
+                <button type="button" data-settings-section="data">数据</button>
+              </aside>
+              <div class="settings-content">
+            <form id="settings-form" autocomplete="off">
+              <div class="form-section settings-section active" id="settings-window">
+                <h3>窗口</h3>
+                <label class="field">
+                  <span>桌宠窗口层级</span>
+                  <select id="window-always-on-top">
+                    <option value="top">保持顶层</option>
+                    <option value="normal">正常窗口排序</option>
+                  </select>
+                </label>
+                <div class="hint">“保持顶层”时桌宠不会被其他窗口盖住；“正常窗口排序”时按普通窗口层级排列，可能被当前窗口覆盖。托盘菜单也可以快速切换。</div>
+              </div>
+
+              <div class="form-section settings-section" id="settings-data">
+                <h3>数据与维护</h3>
+                <p class="hint">这些操作只影响本机数据，不会上传。</p>
+                <div class="form-actions">
+                  <button type="button" class="ghost-btn" data-menu-action="clear_memory">清空长期记忆</button>
+                  <button type="button" class="ghost-btn" data-menu-action="data_dir">打开数据目录</button>
+                </div>
+                <div class="desktop-folder-tool">
+                  <label class="field">
+                    <span>在桌面创建文件夹</span>
+                    <div class="inline-action">
+                      <input id="desktop-folder-name" type="text" maxlength="80" placeholder="文件夹名称" />
+                      <button type="button" class="ghost-btn" id="desktop-folder-create">创建</button>
+                    </div>
+                  </label>
+                  <p class="hint" id="desktop-folder-status">只会在桌面创建文件夹，不能指定其他路径。</p>
+                </div>
+              </div>
+
+              <div class="hint" id="save-note">修改后自动保存</div>
+            </form>
+              </div>
+            </div>
+            </div>
+          </section>
+    </div>
+  </div>
+
+  <div id="log-modal" class="log-modal" hidden>
+    <div class="log-modal-card" role="dialog" aria-modal="true" aria-labelledby="log-modal-title">
+      <header class="log-modal-head">
+        <div class="log-modal-heading">
+          <span class="eyebrow">交互记录详情</span>
+          <h3 id="log-modal-title">记录</h3>
+          <p id="log-modal-subtitle"></p>
+        </div>
+        <button type="button" class="log-modal-close" id="log-modal-close" aria-label="关闭">×</button>
+      </header>
+      <div class="log-modal-tabs" id="log-modal-tabs" role="tablist">
+        <button type="button" data-log-tab="request" role="tab">请求</button>
+        <button type="button" data-log-tab="response" role="tab">返回</button>
+        <button type="button" data-log-tab="record" role="tab">记录</button>
+      </div>
+      <div class="log-modal-body" id="log-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="../../../assets/pet-animations/pc2005/manifest.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

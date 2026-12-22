@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.tmp-*/
+.data/
+.env
+.env.*
+artifacts/
+*.log
+*.traineddata
+.DS_Store
+Thumbs.db
+
+models/

@@ -1,0 +1,53 @@
+{
+  "name": "openfriend",
+  "version": "0.2.0",
+  "description": "A local-first Live2D desktop companion with a life of her own.",
+  "main": "src/main/index.js",
+  "author": "OpenFriend",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "smoke:app": "electron . --smoke-run",
+    "smoke:chat": "electron . --smoke-chat",
+    "smoke:model": "electron . --smoke-model",
+    "smoke:screen": "electron . --smoke-screen",
+    "smoke:embed": "electron . --smoke-embed",
+    "shot": "electron . --shot",
+    "shot:live": "electron . --shot-live",
+    "smoke": "node scripts/smoke.js",
+    "icon": "node scripts/make-icon.js",
+    "smoke:needs": "node scripts/smoke-needs.js"
+  },
+  "devDependencies": {
+    "electron": "^45.1.0"
+  },
+  "build": {
+    "appId": "com.openfriend.app",
+    "productName": "OpenFriend",
+    "files": [
+      "src/**/*",
+      "data/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  },
+  "dependencies": {
+    "@xenova/transformers": "^2.17.2",
+    "sharp": "^0.32.6",
+    "tesseract.js": "^5.1.1"
+  }
+}

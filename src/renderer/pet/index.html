@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; connect-src 'self' file: http: https:; media-src 'self' file: blob: data:; font-src 'self' data:;">
+  <title>OpenFriend · 大肥鱼</title>
+  <link rel="stylesheet" href="pet.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="bubble" class="bubble" role="button" tabindex="0" aria-label="打开聊天">
+      <div id="bubble-text">你回来啦。</div>
+      <div id="bubble-typing" class="bubble-typing" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <span id="bubble-more" class="bubble-more" aria-hidden="true">
+        <svg viewBox="0 0 16 10" width="16" height="10" focusable="false">
+          <path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </span>
+      <span id="bubble-timer" class="bubble-timer" aria-hidden="true"></span>
+    </div>
+
+    <div id="avatar-wrap">
+      <video id="pet-animation" class="pet-animation" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
+    </div>
+
+    <form id="pet-chat" class="pet-chat" autocomplete="off">
+      <input id="pet-input" type="text" placeholder="跟她说点什么…" aria-label="聊天输入" />
+    </form>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="pet.js"></script>
+</body>
+</html>
